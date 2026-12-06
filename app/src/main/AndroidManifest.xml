@@ -1,0 +1,16 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-feature android:name="android.software.live_wallpaper" android:required="true"/>
+    <application android:theme="@android:style/Theme.Material.Light.NoActionBar"
+        android:label="Christmas Snow Wallpapers" android:allowBackup="false">
+        <service android:name=".CalmSnowService" android:label="Тихий снег • Главный экран"
+            android:permission="android.permission.BIND_WALLPAPER" android:exported="true">
+            <intent-filter><action android:name="android.service.wallpaper.WallpaperService"/></intent-filter>
+            <meta-data android:name="android.service.wallpaper" android:resource="@xml/calm_wallpaper"/>
+        </service>
+        <service android:name=".SnowPlowService" android:label="Деревушка • Экран блокировки"
+            android:permission="android.permission.BIND_WALLPAPER" android:exported="true">
+            <intent-filter><action android:name="android.service.wallpaper.WallpaperService"/></intent-filter>
+            <meta-data android:name="android.service.wallpaper" android:resource="@xml/plow_wallpaper"/>
+        </service>
+    </application>
+</manifest>
